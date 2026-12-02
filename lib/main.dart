@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'data.dart';
 import 'camera_page.dart';
 import 'quiz_page.dart';
+import 'translate_page.dart';
 
 void main() => runApp(const MuseumApp());
 
@@ -91,6 +92,40 @@ class Reveal extends StatelessWidget {
     builder: (_, v, c) => Opacity(opacity: v, child: Transform.translate(offset: Offset(0, (1 - v) * 18), child: c)), child: child);
 }
 
+const photoAlign = <int, Alignment>{6: Alignment(0, 0.75), 10: Alignment.center};
+Alignment alignFor(int n) => photoAlign[n] ?? const Alignment(0, -0.5);
+
+/// Original themed tile for pieces without a photo: lapis gradient, gold zigzag water bands and a cartouche.
+class PatternTile extends StatelessWidget {
+  final int number; final double size;
+  const PatternTile({super.key, required this.number, this.size = 104});
+  @override
+  Widget build(BuildContext context) => Container(
+    decoration: const BoxDecoration(gradient: LinearGradient(colors: [lapisDeep, lapis], begin: Alignment.topLeft, end: Alignment.bottomRight)),
+    child: CustomPaint(painter: _TilePainter(), child: Center(child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+      decoration: BoxDecoration(color: black.withOpacity(0.55), borderRadius: BorderRadius.circular(30), border: Border.all(color: gold, width: 1.5)),
+      child: Text('$number', textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: gold))))));
+}
+
+class _TilePainter extends CustomPainter {
+  @override
+  void paint(Canvas c, Size s) {
+    final p = Paint()..color = gold.withOpacity(0.75)..style = PaintingStyle.stroke..strokeWidth = 1.6..strokeJoin = StrokeJoin.miter;
+    for (final y in [s.height * 0.14, s.height * 0.86]) {
+      final path = Path()..moveTo(0, y);
+      final step = s.width / 10;
+      for (var i = 0; i < 10; i++) { path.lineTo(step * i + step / 2, y + (i.isEven ? -6 : 6)); }
+      path.lineTo(s.width, y);
+      c.drawPath(path, p);
+      c.drawPath(path.shift(const Offset(0, 8)), p..color = gold.withOpacity(0.4));
+      p.color = gold.withOpacity(0.75);
+    }
+  }
+  @override
+  bool shouldRepaint(_) => false;
+}
+
 class GoldButton extends StatelessWidget {
   final String label; final VoidCallback onPressed; final IconData? icon; final bool outlined;
   const GoldButton(this.label, this.onPressed, {super.key, this.icon, this.outlined = false});
@@ -148,6 +183,8 @@ class HomePage extends StatelessWidget {
           const SizedBox(height: 12),
           Reveal(index: 4, child: GoldButton(t('camera'), () => Navigator.push(context, fadeRoute(CameraPage(lang: app.lang))), icon: Icons.photo_camera_outlined, outlined: true)),
           const SizedBox(height: 12),
+          Reveal(index: 5, child: GoldButton(app.lang == 'ar' ? 'ترجمة للسائح' : 'Translate for tourists', () => Navigator.push(context, fadeRoute(TranslatePage(lang: app.lang))), icon: Icons.translate, outlined: true)),
+          const SizedBox(height: 12),
           Reveal(index: 5, child: GoldButton(t('game'), () => Navigator.push(context, fadeRoute(QuizPage(lang: app.lang))), icon: Icons.extension_outlined, outlined: true)),
           const SizedBox(height: 24),
           Reveal(index: 6, child: Container(padding: const EdgeInsets.all(16), decoration: BoxDecoration(color: surface, borderRadius: BorderRadius.circular(14)), child: Text(t('soon'), style: const TextStyle(color: Colors.white70)))),
@@ -179,12 +216,11 @@ class _TourPageState extends State<TourPage> {
             onTap: () async { await Navigator.push(context, fadeRoute(PiecePage(app: app, index: p.number - 1))); setState(() {}); },
             child: Row(children: [
               SizedBox(width: 104, height: 104, child: p.photo != null
-                  ? Hero(tag: 'photo${p.number}', child: Image.asset(p.photo!, fit: BoxFit.cover, alignment: const Alignment(0, -0.5)))
-                  : Container(decoration: const BoxDecoration(gradient: LinearGradient(colors: [lapisDeep, lapis], begin: Alignment.topLeft, end: Alignment.bottomRight)),
-                      child: Center(child: Text('${p.number}', style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w800, color: gold))))),
+                  ? Hero(tag: 'photo${p.number}', child: Image.asset(p.photo!, fit: BoxFit.cover, alignment: alignFor(p.number)))
+                  : PatternTile(number: p.number)),
               Expanded(child: Padding(padding: const EdgeInsets.all(14), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${p.number}', style: const TextStyle(color: gold, fontWeight: FontWeight.w800, fontSize: 12)),
-                Text(p.name[l]!, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: Colors.white)),
+                Text.rich(TextSpan(children: [TextSpan(text: '${p.number}  ', style: const TextStyle(color: gold, fontWeight: FontWeight.w800)), TextSpan(text: p.name[l]!)]),
+                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16, height: 1.35, color: Colors.white)),
                 const SizedBox(height: 2),
                 Text(p.where[l]!, style: const TextStyle(color: Colors.white60, fontSize: 13)),
               ]))),
@@ -214,8 +250,8 @@ class _PiecePageState extends State<PiecePage> {
       body: CustomScrollView(slivers: [
         SliverAppBar(pinned: true, expandedHeight: p.photo != null ? 340 : 160, backgroundColor: black,
           flexibleSpace: FlexibleSpaceBar(background: Stack(fit: StackFit.expand, children: [
-            if (p.photo != null) Hero(tag: 'photo${p.number}', child: Image.asset(p.photo!, fit: BoxFit.cover, alignment: const Alignment(0, -0.5)))
-            else Container(decoration: const BoxDecoration(gradient: LinearGradient(colors: [lapisDeep, lapis], begin: Alignment.topLeft, end: Alignment.bottomRight))),
+            if (p.photo != null) Hero(tag: 'photo${p.number}', child: Image.asset(p.photo!, fit: BoxFit.cover, alignment: alignFor(p.number)))
+            else PatternTile(number: p.number),
             DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.black38, Colors.transparent, black], stops: const [0, 0.5, 1]))),
           ]))),
         SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.fromLTRB(24, 8, 24, 32), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

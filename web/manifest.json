@@ -1,11 +1,11 @@
 {
-    "name": "museum_pocket",
-    "short_name": "museum_pocket",
+    "name": "المتحف في جيبك",
+    "short_name": "المتحف",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0A0F22",
+    "theme_color": "#0A0F22",
+    "description": "المتحف في جيبك - دليل المتحف المصري الكبير",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
