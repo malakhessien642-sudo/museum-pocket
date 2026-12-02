@@ -24,7 +24,7 @@ const ui = <String, Map<String, String>>{
   'tip': {'ar': 'نصيحة', 'en': 'Tip'},
   'progress': {'ar': 'اللي اتشاف', 'en': 'Seen'},
   'of': {'ar': 'من', 'en': 'of'},
-  'note': {'ar': 'الترتيب مقترح للمشي من المدخل لجوا. شوف خريطة المتحف عند الدخول لأن التنظيم الداخلي ممكن يتغير. الأسعار والمواعيد من الموقع الرسمي gem.museum.', 'en': 'The order is a suggestion, from the entrance inward. Check the museum map on arrival, as galleries can change. For prices and hours use the official site gem.museum.'},
+  'note': {'ar': 'الترتيب مقترح للمشي من المدخل لجوا. الأفضل مراجعة خريطة المتحف عند الدخول لأن التنظيم الداخلي ممكن يتغير. الأسعار والمواعيد من الموقع الرسمي gem.museum.', 'en': 'The order is a suggestion, from the entrance inward. Check the museum map on arrival, as galleries can change. For prices and hours use the official site gem.museum.'},
   'soon': {'ar': 'جاي قريب: استخدام بدون نت، ترجمة للسائح، والتعرف التلقائي على القطع بالكاميرا.', 'en': 'Coming: offline use, tourist translation, automatic piece recognition with the camera.'},
   'foot': {'ar': 'مشروع طلابي، مش تطبيق رسمي للمتحف. الصور من ويكيميديا كومنز.', 'en': 'A student project, not the museum\'s official app. Photos from Wikimedia Commons.'},
   'camera': {'ar': 'الكاميرا', 'en': 'Camera'},

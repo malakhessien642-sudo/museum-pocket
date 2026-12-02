@@ -55,7 +55,7 @@ class QuizPageState extends State<QuizPage> {
         body: Padding(padding: const EdgeInsets.all(32), child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
           Text('$score / ${questions.length}', textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 56, fontWeight: FontWeight.w700, color: gold)),
           const SizedBox(height: 12),
-          Text(good ? (ar ? 'مبروك! إنت مستكشف حقيقي 👑' : 'Well done! A true explorer 👑') : (ar ? 'حلو! جرب تاني بعد الجولة' : 'Nice! Try again after the tour'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 20)),
+          Text(good ? (ar ? 'مبروك! نتيجة ممتازة 👑' : 'Well done! A true explorer 👑') : (ar ? 'حلو! المحاولة تاني بعد الجولة تفرق' : 'Nice! Try again after the tour'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 20)),
           const SizedBox(height: 24),
           FilledButton(style: FilledButton.styleFrom(foregroundColor: Colors.black, backgroundColor: gold, minimumSize: const Size.fromHeight(52)), onPressed: () => setState(() { i = 0; score = 0; picked = null; }), child: Text(ar ? 'العب تاني' : 'Play again')),
         ])),

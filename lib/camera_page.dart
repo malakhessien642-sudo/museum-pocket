@@ -42,7 +42,7 @@ class CameraPageState extends State<CameraPage> {
   Widget build(BuildContext context) {
     final l = widget.lang; final p = pieces[selected];
     final ar = l == 'ar';
-    final msgErr = ar ? 'مش قادر أفتح الكاميرا. اسمح بالإذن من إعدادات المتصفح أو الموبايل وجرب تاني.' : 'Could not open the camera. Allow camera permission in your browser or phone settings and try again.';
+    final msgErr = ar ? 'الكاميرا ماتفتحتش. لازم السماح بإذن الكاميرا من إعدادات المتصفح أو الموبايل، وبعدها المحاولة تاني.' : 'Could not open the camera. Allow camera permission in your browser or phone settings and try again.';
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(title: Text(ar ? 'الكاميرا' : 'Camera'), backgroundColor: Colors.black, foregroundColor: Colors.white),
@@ -55,7 +55,7 @@ class CameraPageState extends State<CameraPage> {
         Positioned(left: 0, right: 0, bottom: 0, child: Container(
           color: Colors.black.withOpacity(0.8), padding: const EdgeInsets.all(16),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(ar ? 'اختار القطعة اللي قدامك:' : 'Pick the piece in front of you:', style: const TextStyle(color: Colors.white70, fontSize: 12)),
+            Text(ar ? 'اختيار القطعة اللي قدامك:' : 'Pick the piece in front of you:', style: const TextStyle(color: Colors.white70, fontSize: 12)),
             const SizedBox(height: 8),
             SizedBox(height: 40, child: ListView(scrollDirection: Axis.horizontal, children: [
               for (var i = 0; i < pieces.length; i++) Padding(padding: const EdgeInsetsDirectional.only(end: 8), child: ChoiceChip(
