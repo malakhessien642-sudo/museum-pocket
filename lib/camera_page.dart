@@ -53,7 +53,7 @@ class CameraPageState extends State<CameraPage> {
                 ? Padding(padding: const EdgeInsets.all(32), child: Text(msgErr, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white)))
                 : const CircularProgressIndicator())),
         Positioned(left: 0, right: 0, bottom: 0, child: Container(
-          color: Colors.black.withOpacity(0.72), padding: const EdgeInsets.all(16),
+          color: Colors.black.withOpacity(0.8), padding: const EdgeInsets.all(16),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(ar ? 'اختار القطعة اللي قدامك:' : 'Pick the piece in front of you:', style: const TextStyle(color: Colors.white70, fontSize: 12)),
             const SizedBox(height: 8),

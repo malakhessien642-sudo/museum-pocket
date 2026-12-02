@@ -53,11 +53,11 @@ class QuizPageState extends State<QuizPage> {
       return Scaffold(
         appBar: AppBar(title: Text(ar ? 'اختبار الفراعنة' : 'Pharaoh quiz')),
         body: Padding(padding: const EdgeInsets.all(32), child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Text('$score / ${questions.length}', style: const TextStyle(fontSize: 56, fontWeight: FontWeight.w700, color: gold)),
+          Text('$score / ${questions.length}', textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 56, fontWeight: FontWeight.w700, color: gold)),
           const SizedBox(height: 12),
           Text(good ? (ar ? 'مبروك! إنت مستكشف حقيقي 👑' : 'Well done! A true explorer 👑') : (ar ? 'حلو! جرب تاني بعد الجولة' : 'Nice! Try again after the tour'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 20)),
           const SizedBox(height: 24),
-          FilledButton(style: FilledButton.styleFrom(backgroundColor: gold, minimumSize: const Size.fromHeight(52)), onPressed: () => setState(() { i = 0; score = 0; picked = null; }), child: Text(ar ? 'العب تاني' : 'Play again')),
+          FilledButton(style: FilledButton.styleFrom(foregroundColor: Colors.black, backgroundColor: gold, minimumSize: const Size.fromHeight(52)), onPressed: () => setState(() { i = 0; score = 0; picked = null; }), child: Text(ar ? 'العب تاني' : 'Play again')),
         ])),
       );
     }
@@ -66,7 +66,7 @@ class QuizPageState extends State<QuizPage> {
     return Scaffold(
       appBar: AppBar(title: Text(ar ? 'اختبار الفراعنة' : 'Pharaoh quiz')),
       body: ListView(padding: const EdgeInsets.all(20), children: [
-        Text('${i + 1} / ${questions.length}   ·   ${ar ? 'النقاط' : 'Score'}: $score', style: const TextStyle(color: Colors.black54)),
+        Text('\u2066${i + 1} / ${questions.length}\u2069   ·   ${ar ? 'النقاط' : 'Score'}: $score', textDirection: ar ? TextDirection.rtl : TextDirection.ltr, style: const TextStyle(color: Colors.white60)),
         const SizedBox(height: 8),
         LinearProgressIndicator(value: (i + 1) / questions.length, minHeight: 6, color: gold, borderRadius: BorderRadius.circular(6)),
         const SizedBox(height: 24),
@@ -75,14 +75,14 @@ class QuizPageState extends State<QuizPage> {
         for (var k = 0; k < opts.length; k++)
           Padding(padding: const EdgeInsets.only(bottom: 10), child: OutlinedButton(
             style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(56), alignment: AlignmentDirectional.centerStart,
-              backgroundColor: picked == null ? null : (k == q.answer ? Colors.green.shade100 : (k == picked ? Colors.red.shade100 : null))),
+              backgroundColor: picked == null ? null : (k == q.answer ? const Color(0x3322AA66) : (k == picked ? const Color(0x33DD3344) : null))),
             onPressed: picked != null ? null : () => setState(() { picked = k; if (k == q.answer) score++; }),
-            child: Text(opts[k], style: const TextStyle(fontSize: 17, color: Color(0xFF251F21))))),
+            child: Text(opts[k], style: const TextStyle(fontSize: 17, color: Colors.white)))),
         if (picked != null) ...[
           const SizedBox(height: 8),
           Text(picked == q.answer ? (ar ? 'صح! ✓' : 'Correct! ✓') : (ar ? 'غلط. الإجابة: ${opts[q.answer]}' : 'Wrong. Answer: ${opts[q.answer]}'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
           const SizedBox(height: 12),
-          FilledButton(style: FilledButton.styleFrom(backgroundColor: gold, minimumSize: const Size.fromHeight(52)), onPressed: () => setState(() { i++; picked = null; }), child: Text(i + 1 == questions.length ? (ar ? 'النتيجة' : 'Result') : (ar ? 'السؤال اللي بعده' : 'Next'))),
+          FilledButton(style: FilledButton.styleFrom(foregroundColor: Colors.black, backgroundColor: gold, minimumSize: const Size.fromHeight(52)), onPressed: () => setState(() { i++; picked = null; }), child: Text(i + 1 == questions.length ? (ar ? 'النتيجة' : 'Result') : (ar ? 'السؤال اللي بعده' : 'Next'))),
         ],
       ]),
     );
