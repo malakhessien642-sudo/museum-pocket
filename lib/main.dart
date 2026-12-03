@@ -26,7 +26,7 @@ const ui = <String, Map<String, String>>{
   'progress': {'ar': 'اللي اتشاف', 'en': 'Seen'},
   'of': {'ar': 'من', 'en': 'of'},
   'note': {'ar': 'الترتيب مقترح للمشي من المدخل لجوا. الأفضل مراجعة خريطة المتحف عند الدخول لأن التنظيم الداخلي ممكن يتغير. الأسعار والمواعيد من الموقع الرسمي gem.museum.', 'en': 'The order is a suggestion, from the entrance inward. Check the museum map on arrival, as galleries can change. For prices and hours use the official site gem.museum.'},
-  'foot': {'ar': 'مشروع طلابي، مش تطبيق رسمي للمتحف. الصور من ويكيميديا كومنز.', 'en': 'A student project, not the museum\'s official app. Photos from Wikimedia Commons.'},
+  'foot': {'ar': 'الصور: ويكيميديا كومنز', 'en': 'Photos: Wikimedia Commons'},
   'camera': {'ar': 'الكاميرا', 'en': 'Camera'},
   'game': {'ar': 'لعبة: اختبار الفراعنة', 'en': 'Game: Pharaoh quiz'},
 };
