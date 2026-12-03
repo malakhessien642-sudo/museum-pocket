@@ -43,7 +43,14 @@ jobs:
         with:
           channel: stable
       - run: flutter pub get
+      - name: Prepare signing key
+        run: echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
       - run: flutter build apk --release
+        env:
+          KEYSTORE_PATH: ${{ runner.temp }}/release.keystore
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
       - uses: actions/upload-artifact@v4
         with:
           name: museum-app-apk

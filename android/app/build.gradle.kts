@@ -31,17 +31,20 @@ android {
 
     signingConfigs {
         create("museum") {
-            storeFile = file("museum.keystore")
-            storePassword = "museumpocket"
-            keyAlias = "museum"
-            keyPassword = "museumpocket"
+            val ksPath = System.getenv("KEYSTORE_PATH")
+            if (ksPath != null) {
+                storeFile = file(ksPath)
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = "museum"
+                keyPassword = System.getenv("KEYSTORE_PASSWORD")
+            }
         }
     }
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("museum")
+            signingConfig = if (System.getenv("KEYSTORE_PATH") != null) signingConfigs.getByName("museum") else signingConfigs.getByName("debug")
             isMinifyEnabled = false
             isShrinkResources = false
         }
